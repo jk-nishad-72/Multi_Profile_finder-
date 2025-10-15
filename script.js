@@ -1,57 +1,39 @@
 
-// Add this in script.js
-const titles = [
-  "🔍 Multi Profile Finder",
-  "⌛ Loading Profiles...",
-  "🚀 Built by JK Nishad"
-];
-let index = 0;
-
-setInterval(() => {
-  document.title = titles[index];
-  index = (index + 1) % titles.length;
-}, 2000);
-
-
-
 const searchBTN =  document.querySelector('#searchBtn')
 const userName = document.querySelector('#username')
 const content =  document.querySelectorAll(".content")
 
 searchBTN.addEventListener('click',fetchProfile)
 
-async function  fetchProfile() {
- 
-                
+async function  fetchProfile(){    
  const uName = userName.value.trim();
-
-  console.log(uName);
-
+  // console.log(uName);
   if(!uName)  return alert('please inter valid user Name ')
-
     content.forEach((elem)=>{
          elem.innerHTML = 'Loading...' 
     })
 
    try {
+
     // Fetch all data (GitHub real + mock JSON)
+
     const [githubRes, instaRes, linkedRes] = await Promise.all([
       fetch(`https://api.github.com/users/${uName}`),
-      fetch("data/instagram.json"),
-      fetch("data/linkedin.json")
+      fetch("Data/instagram.json"),
+      fetch("Data/linkedin.json")
     ]);
-
-    const githubData = await githubRes.json();
     const instaData = await instaRes.json();
     const linkedData = await linkedRes.json();
+    const githubData = await githubRes.json();
+    renderProfile(uName, githubData, instaData, linkedData);
 
-     renderProfile(uName, githubData, instaData, linkedData);
-  } 
-    catch(err){
+  }catch(err){
         console.log(err);
         alert('Error Fetching Data ') 
     } 
 }
+
+
 
 function renderProfile(userName,github,insta,linkedin){
 
@@ -97,5 +79,22 @@ function renderProfile(userName,github,insta,linkedin){
     `: "No Linkedin Data ";
 }
 
+
+
+
+
+
+// Add this in script.js
+const titles = [
+  "🔍 Multi Profile Finder",
+  "⌛ Loading Profiles...",
+  "🚀 Built by JK Nishad"
+];
+let index = 0;
+
+setInterval(() => {
+  document.title = titles[index];
+  index = (index + 1) % titles.length;
+}, 2000);
 
 
